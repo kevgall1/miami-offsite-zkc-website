@@ -13,11 +13,51 @@
     linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 45%, #060812 100%);
 }
 
+/* Stylized Miami map + palms sit behind UI */
+.miami-decor {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.miami-decor__map {
+  position: absolute;
+  left: 50%;
+  bottom: -8%;
+  width: min(140%, 1100px);
+  height: auto;
+  min-height: 42%;
+  transform: translateX(-50%);
+  opacity: 0.75;
+  filter: drop-shadow(0 0 48px rgba(0, 245, 255, 0.06));
+}
+
+.miami-decor__palm {
+  position: absolute;
+  bottom: -4%;
+  width: min(34vw, 240px);
+  max-height: 58vh;
+  opacity: 0.88;
+  filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.45));
+}
+
+.miami-decor__palm--left {
+  left: max(-3%, -1.5rem);
+}
+
+.miami-decor__palm--right {
+  right: max(-3%, -1.5rem);
+  transform: scaleX(-1);
+}
+
 .page__glow {
   pointer-events: none;
   position: absolute;
   inset: auto 10% 15%;
   height: min(40vh, 320px);
+  z-index: 1;
   background: radial-gradient(
     ellipse at center,
     rgba(0, 245, 255, 0.08) 0%,
@@ -28,6 +68,7 @@
 
 .header {
   position: relative;
+  z-index: 2;
   text-align: center;
   max-width: 40rem;
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
@@ -67,6 +108,7 @@
 
 .main {
   position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -200,6 +242,7 @@
 
 .footer {
   position: relative;
+  z-index: 2;
   margin-top: auto;
   padding-top: 3rem;
   font-size: 0.8125rem;
@@ -209,6 +252,18 @@
 }
 
 @media (max-width: 520px) {
+  .miami-decor__map {
+    width: 180%;
+    bottom: -12%;
+    opacity: 0.55;
+  }
+
+  .miami-decor__palm {
+    width: min(42vw, 180px);
+    max-height: 42vh;
+    opacity: 0.72;
+  }
+
   .clock__sep {
     display: none;
   }

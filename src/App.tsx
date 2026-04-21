@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getRemaining, type Remaining } from './countdown'
+import { MiamiDecor } from './MiamiDecor'
 import './App.css'
 
 function pad2(n: number): string {
@@ -19,6 +20,7 @@ function App() {
 
   return (
     <div className="page">
+      <MiamiDecor />
       <div className="page__glow" aria-hidden />
       <header className="header">
         <p className="header__eyebrow">Miami · Amazing Race</p>
