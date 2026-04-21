@@ -13,7 +13,7 @@
     linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 45%, #060812 100%);
 }
 
-/* Stylized Miami map + palms sit behind UI */
+/* Miami map print (PNG) + palms sit behind UI */
 .miami-decor {
   pointer-events: none;
   position: absolute;
@@ -22,21 +22,44 @@
   overflow: hidden;
 }
 
-.miami-decor__map {
+.miami-decor__map-wrap {
   position: absolute;
-  left: 50%;
-  bottom: -8%;
-  width: min(140%, 1100px);
-  height: auto;
-  min-height: 42%;
-  transform: translateX(-50%);
-  opacity: 0.75;
-  filter: drop-shadow(0 0 48px rgba(0, 245, 255, 0.06));
+  inset: 0;
+  z-index: 0;
+}
+
+.miami-decor__map-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #060812;
+  background-image: url('/miami-map.png');
+  background-size: cover;
+  background-position: center 28%;
+  background-repeat: no-repeat;
+  filter: brightness(0.72) contrast(1.12);
+}
+
+.miami-decor__map-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(6, 8, 18, 0.9) 0%,
+      rgba(6, 8, 18, 0.42) 42%,
+      rgba(6, 8, 18, 0.85) 100%
+    ),
+    linear-gradient(125deg, rgba(255, 46, 151, 0.16) 0%, transparent 45%),
+    linear-gradient(300deg, rgba(0, 245, 255, 0.14) 0%, transparent 52%);
 }
 
 .miami-decor__palm {
   position: absolute;
   bottom: -4%;
+  z-index: 450;
   width: min(34vw, 240px);
   max-height: 58vh;
   opacity: 0.88;
@@ -252,10 +275,8 @@
 }
 
 @media (max-width: 520px) {
-  .miami-decor__map {
-    width: 180%;
-    bottom: -12%;
-    opacity: 0.55;
+  .miami-decor__map-image {
+    background-position: center 22%;
   }
 
   .miami-decor__palm {
