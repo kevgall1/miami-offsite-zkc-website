@@ -1,0 +1,37 @@
+:root {
+  --bg-deep: #0a0e1a;
+  --bg-mid: #12182e;
+  --neon-pink: #ff2e97;
+  --neon-cyan: #00f5ff;
+  --neon-purple: #b24bff;
+  --sand: #f4d58d;
+  --text-muted: rgba(255, 255, 255, 0.72);
+  --text: #f0f4ff;
+  --font-ui: 'Outfit', system-ui, sans-serif;
+  --font-digits: 'Orbitron', ui-monospace, monospace;
+
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg-deep);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+#root {
+  min-height: 100svh;
+}
